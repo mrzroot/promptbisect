@@ -34,7 +34,7 @@
     footer{margin-top:36px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
     footer a{color:var(--accent)}
   </style>
-</head>
+<link rel="stylesheet" href="/assets/studio-mark.css"></head>
 <body>
   <div class="wrap">
     <header>
@@ -107,5 +107,11 @@ promptbisect diff last_good.md culprit.md</code></pre>
     document.getElementById("themeBtn").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; };
     runBisect();
   </script>
+
+<aside class="studio-project-entry" style="--entry-color:#ffdb8a">
+  <img src="/assets/thumbs/showcase-promptbisect.webp" alt="" width="160" height="100" loading="lazy" decoding="async">
+  <div><strong>Recover the first failing revision</strong><small>Test the midpoint r08</small></div>
+  <a href="/playground/?project=promptbisect&amp;lang=en">Try the case ↗</a>
+</aside>
 </body>
 </html>
