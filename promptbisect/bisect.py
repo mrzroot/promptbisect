@@ -43,8 +43,8 @@ def bisect_revisions(
     bad_idx: int | None = None,
 ) -> BisectResult:
     """Find the first bad revision between ``good_idx`` and ``bad_idx`` in O(log N) probes."""
-    if not revisions:
-        raise ValueError("revisions must not be empty")
+    if len(revisions) < 2:
+        raise ValueError(f"need at least 2 revisions to bisect, found {len(revisions)}")
     hi = len(revisions) - 1 if bad_idx is None else bad_idx
     if good_idx < 0 or hi >= len(revisions) or good_idx >= hi:
         raise ValueError("need good_idx < bad_idx within revisions bounds")

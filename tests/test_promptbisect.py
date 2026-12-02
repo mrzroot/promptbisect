@@ -50,3 +50,19 @@ def test_cli_git_history_and_jsonl_json_output(tmp_path: Path, capsys) -> None:
     payload = json.loads(capsys.readouterr().out)
     assert payload["culprit"]["message"] == "step 3"
     assert payload["probes"] <= 4
+
+
+def test_cli_single_commit_gives_clear_error(tmp_path: Path, capsys) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / "SYSTEM.md").write_text("Return strict JSON only.\n", encoding="utf-8")
+    for cmd in (
+        ["git", "init"],
+        ["git", "add", "SYSTEM.md"],
+        ["git", "-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "only"],
+    ):
+        subprocess.run(cmd, cwd=repo, check=True, capture_output=True)
+
+    rc = main(["run", "--repo", str(repo), "--git-file", "SYSTEM.md", "--must-include", "strict JSON"])
+    assert rc == 2
+    assert "at least 2 revisions" in capsys.readouterr().err

@@ -101,7 +101,11 @@ def main(argv: list[str] | None = None) -> int:
     spec = spec_from_dict(spec_raw)
 
     revs = load_git_revisions(args.repo, args.git_file) if args.git_file else _load_revisions_jsonl(Path(args.jsonl))
-    result = bisect_revisions(revs, _make_predicate(spec, args.eval_cmd))
+    try:
+        result = bisect_revisions(revs, _make_predicate(spec, args.eval_cmd))
+    except ValueError as exc:
+        print(f"promptbisect: {exc}", file=sys.stderr)
+        return 2
     if args.json:
         print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
         return 0 if result.culprit is not None else 1
