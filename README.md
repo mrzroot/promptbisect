@@ -4,6 +4,10 @@
 
 When an AI feature or coding-agent rule silently regresses after dozens of edits to a system prompt or `CLAUDE.md`/`AGENTS.md`, `promptbisect` pinpoints the exact offending commit or JSONL revision in **$O(\log N)$ probes** and prints the minimal unified diff against the last good version.
 
+## Walk through an investigation
+
+[Open the revision timeline](https://mrzroot.github.io/promptbisect/#timeline) to follow endpoint and midpoint probes on a synthetic 16-revision prompt history. Change the failure boundary to see a different path or choose an all-passing sample. Binary search assumes the revisions pass up to one boundary and fail afterward.
+
 ## Install & Usage
 
 ```bash
