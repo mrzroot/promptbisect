@@ -1,3 +1,5 @@
+<p align="center"><a href="https://mrzroot.github.io/showcase/promptbisect/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="promptbisect (پرامپت‌بایسکت): Prompt regression bisector" width="100%"></picture></a></p>
+
 # promptbisect
 
 > **Deterministic `git bisect` for AI system prompts, `AGENTS.md`, and instruction files — zero LLM calls required.**
